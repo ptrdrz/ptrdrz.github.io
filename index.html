@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pietro D'Orazi — Product &amp; Brand Designer, Roma</title>
+<meta name="description" content="Pietro D&#x27;Orazi, Product &amp; Brand Designer a Roma. Portfolio di design di prodotto, interfacce, identità di marca e contenuti social.">
+<link rel="canonical" href="https://pietrodorazi.it/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Pietro D'Orazi">
+<meta property="og:title" content="Pietro D'Orazi — Product &amp; Brand Designer">
+<meta property="og:description" content="Pietro D&#x27;Orazi, Product &amp; Brand Designer a Roma. Portfolio di design di prodotto, interfacce, identità di marca e contenuti social.">
+<meta property="og:url" content="https://pietrodorazi.it/">
+<meta property="og:image" content="https://pietrodorazi.it/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" href="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png">
+<link rel="preload" href="fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript><div style="font-family:system-ui,sans-serif;padding:40px;max-width:640px"><h1>Pietro D'Orazi</h1><p>Product &amp; Brand Designer, Roma. Progetti di design di prodotto, UX/UI, identità di marca e social.</p><p>Per vedere il portfolio abilita JavaScript nel browser.</p></div></noscript>
+<template id="tpl">
+<div style="width:100%;background:#F1EEE7;color:#141412;font-family:'Inter Tight',system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+
+<div id="top"></div>
+<!-- NAV (fissa) -->
+<div class="nav navb" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid #141412">
+<button type="button" class="tl" onClick="{{logo}}" style="display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.03em"><img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="Logo PZ D" style="height:44px;width:44px;display:block">PIETRO D'ORAZI</button>
+<div class="lbl navl" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+<button type="button" class="tl" onClick="{{nav.prodotto}}" style="{{nav.sProdotto}}">{{t.navWork}}</button><span style="color:#E5431D">●</span>
+<button type="button" class="tl" onClick="{{nav.ux}}" style="{{nav.sUx}}">{{t.navUx}}</button><span style="color:#E5431D">●</span>
+<button type="button" class="tl" onClick="{{nav.social}}" style="{{nav.sSocial}}">{{t.navSocial}}</button><span style="color:#E5431D">●</span>
+<button type="button" class="tl" onClick="{{nav.about}}" style="{{nav.sAbout}}">{{t.navAbout}}</button><span style="color:#E5431D">●</span>
+<button type="button" class="tl" onClick="{{nav.contatti}}" style="{{nav.sContatti}}">{{t.navContact}}</button>
+</div>
+<div style="display:flex;gap:8px">
+<button class="btn" onClick="{{setIt}}" aria-pressed="{{isIt}}" style="{{itStyle}}">IT</button>
+<button class="btn" onClick="{{setEn}}" aria-pressed="{{isEn}}" style="{{enStyle}}">EN</button>
+</div>
+</div>
+
+<sc-if value="{{showCrumb}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="breadcrumb" class="lbl" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:18px 0 0">
+<button type="button" class="tl" onClick="{{logo}}">{{t.crumbHome}}</button><span style="color:#E5431D">›</span>
+<sc-if value="{{crumb.isSec}}" hint-placeholder-val="{{ true }}"><span style="color:#E5431D">{{crumb.sec}}</span></sc-if>
+<sc-if value="{{crumb.isProj}}" hint-placeholder-val="{{ false }}"><button type="button" class="tl" onClick="{{crumb.goSec}}">{{crumb.sec}}</button><span style="color:#E5431D">›</span><span style="color:#E5431D">{{crumb.proj}}</span></sc-if>
+</nav>
+</sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{isLanding}}" hint-placeholder-val="{{ true }}">
+<!-- HERO -->
+<div style="padding:48px 8px 0">
+<div style="position:relative;background:#171715;color:#F1EEE7;border-radius:32px;transform:rotate(-1.2deg);box-shadow:0 36px 70px -24px rgba(20,20,18,.5);overflow:hidden;padding:56px 56px 0;box-sizing:border-box">
+<img src="img/af40ddfea7166d9789d636458935d589.png" alt="" aria-hidden="true" style="position:absolute;left:-90px;top:-70px;height:125%;opacity:.07;pointer-events:none;display:block">
+<div class="g2" style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:end">
+<div style="padding-bottom:56px">
+<div class="lbl" style="display:flex;gap:10px;align-items:center;margin-bottom:28px"><span style="width:9px;height:9px;border-radius:50%;background:#E5431D;display:inline-block"></span>{{t.heroAvail}}</div>
+<div class="lbl" style="color:#CFCBC1;margin-bottom:16px">{{t.heroRole}}</div>
+<h1 class="big" style="font-size:clamp(56px,8.6vw,124px)">Pietro<br>D'Orazi</h1>
+<p style="font-size:22px;line-height:1.35;font-weight:500;margin:32px 0 0;max-width:520px;color:#E4E0D6">{{t.heroLead}}</p>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:36px">
+<button type="button" onClick="{{scrollProj}}" class="lbl" style="background:none;color:inherit;cursor:pointer;border:1px solid #F1EEE7;border-radius:12px;padding:14px 22px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">{{t.heroCta}}</button>
+<button type="button" onClick="{{nav.contatti}}" class="lbl" style="background:none;border:0;color:inherit;cursor:pointer;padding:14px 8px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">{{t.navContact}} →</button>
+</div>
+<p class="lbl" style="margin:40px 0 0;color:#CFCBC1;max-width:420px">{{t.heroCity}} — {{t.heroMeta}}</p>
+</div>
+<div style="align-self:end;display:flex;justify-content:flex-end">
+<img src="img/9f0cad167a92ab29c24631b3ead7e136.jpg" alt="Ritratto di Pietro D'Orazi" style="width:100%;max-width:520px;display:block;aspect-ratio:4/5;object-fit:cover;border-radius:24px 24px 0 0">
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- HOME RIASSUNTIVA -->
+<div id="progetti" style="padding:110px 0 40px">
+<div class="lbl" style="display:flex;justify-content:space-between;border-top:1px solid #141412;padding-top:14px"><span>{{t.homeWork}}</span><img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="" aria-hidden="true" style="height:22px;display:block"></div>
+</div>
+<div style="padding:24px 0 72px">
+<div class="lbl" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px"><span>01 — {{t.secFeatured}}</span><button type="button" class="tl" onClick="{{nav.prodotto}}">{{t.homeAll}}</button></div>
+<div class="hg">
+<sc-for list="{{home.prodotto}}" as="h" hint-placeholder-count="5">
+<button type="button" class="hc" id="{{h.hid}}" onClick="{{h.go}}"><img src="{{h.src}}" alt="{{h.alt}}"><span class="lbl" style="display:flex;gap:10px;margin-top:12px"><span style="color:#E5431D">{{h.num}}</span><span style="font-weight:500">{{h.name}}</span></span></button>
+</sc-for>
+</div>
+</div>
+<div style="padding:0 0 72px">
+<div class="lbl" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px"><span>02 — UX/UI</span><button type="button" class="tl" onClick="{{nav.ux}}">{{t.homeAll}}</button></div>
+<div class="hg">
+<sc-for list="{{home.ux}}" as="h" hint-placeholder-count="3">
+<button type="button" class="hc" id="{{h.hid}}" onClick="{{h.go}}"><img src="{{h.src}}" alt="{{h.alt}}"><span class="lbl" style="display:flex;gap:10px;margin-top:12px"><span style="color:#E5431D">{{h.num}}</span><span style="font-weight:500">{{h.name}}</span></span></button>
+</sc-for>
+</div>
+</div>
+<div style="padding:0 0 40px">
+<div class="lbl" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px"><span>03 — {{t.navSocial}}</span><button type="button" class="tl" onClick="{{nav.social}}">{{t.homeAll}}</button></div>
+<div class="hg">
+<sc-for list="{{home.social}}" as="h" hint-placeholder-count="2">
+<button type="button" class="hc" id="{{h.hid}}" onClick="{{h.go}}"><img src="{{h.src}}" alt="{{h.alt}}"><span class="lbl" style="display:flex;gap:10px;margin-top:12px"><span style="color:#E5431D">{{h.num}}</span><span style="font-weight:500">{{h.name}}</span></span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSection}}" hint-placeholder-val="{{ false }}">
+<div style="height:32px"></div>
+</sc-if>
+<div id="sezioni"></div>
+<sc-if value="{{sec.prodotto}}" hint-placeholder-val="{{ true }}">
+<!-- IN EVIDENZA -->
+<div id="lavori" style="padding:0 0 24px">
+<div class="lbl" style="display:flex;justify-content:space-between;border-top:1px solid #141412;padding-top:14px"><span>01 — {{t.secFeatured}}</span><img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="" aria-hidden="true" style="height:22px;display:block"></div>
+</div>
+
+<!-- Maker Faire x CNR -->
+<div id="p-mf" style="padding:40px 0 100px">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end">
+<h2 class="big" style="font-size:clamp(52px,8vw,112px)"><button type="button" class="tl" onClick="{{go.mf}}">Maker<br>Faire<br>× CNR</button></h2>
+<div>
+<p class="lbl" style="margin:0 0 16px">{{t.mfMeta}}</p>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.mfText}}</p>
+<button type="button" class="btn" onClick="{{go.mf}}" style="margin-top:24px">{{t.viewProject}}</button>
+</div>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px">
+<button type="button" class="im" onClick="{{o.mf_0}}" aria-label="{{t.openImg}}"><img src="img/ce788c2001d41d9bc911071bc0ae2313.jpg" alt="Workshop di co-design con i bambini" style="width:100%;display:block;aspect-ratio:3/2;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.mf_1}}" aria-label="{{t.openImg}}"><img src="img/6c3bc3f3d840b33a3e0f1726aae6ae2f.jpg" alt="Bambini che testano i prototipi" style="width:100%;display:block;aspect-ratio:3/2;object-fit:cover"></button>
+</div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.mf_2}}" aria-label="{{t.openImg}}"><img src="img/d95c1f11bda7ddc3edff19f7b1bd23a0.jpg" alt="School Shell rosso" style="width:100%;display:block;aspect-ratio:3/4;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.mf_3}}" aria-label="{{t.openImg}}"><img src="img/b0ad02978bcb2dedf1d189ff035a94c9.jpg" alt="School Shell viola" style="width:100%;display:block;aspect-ratio:3/4;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.mf_4}}" aria-label="{{t.openImg}}"><img src="img/03b4944186a26d7a22253463fb9b02c4.jpg" alt="School Shell azzurro" style="width:100%;display:block;aspect-ratio:3/4;object-fit:cover"></button>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.mf_5}}" aria-label="{{t.openImg}}"><img src="img/063c247ba32d4e292c20b93d7d30bda0.jpg" alt="Scala del modulo rispetto a un bambino" style="width:100%;display:block;aspect-ratio:16/11;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.mf_6}}" aria-label="{{t.openImg}}"><img src="img/f6394024ce89cb567fdb9c1c3ff89e4a.jpg" alt="Moduli e combinazioni" style="width:100%;display:block;aspect-ratio:16/11;object-fit:cover"></button>
+</div>
+</div>
+
+<!-- Artisan -->
+<div id="p-ar" style="padding:40px 0 100px;border-top:1px solid #141412">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end;padding-top:40px">
+<h2 class="big" style="font-size:clamp(52px,8vw,112px)"><button type="button" class="tl" onClick="{{go.ar}}">Artisan</button></h2>
+<div>
+<p class="lbl" style="margin:0 0 16px">{{t.arMeta}}</p>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.arText}}</p>
+<button type="button" class="btn" onClick="{{go.ar}}" style="margin-top:24px">{{t.viewProject}}</button>
+</div>
+</div>
+<div style="margin-top:48px"><button type="button" class="im" onClick="{{o.ar_0}}" aria-label="{{t.openImg}}"><img src="img/2a64c987f25237a9cd3dad49daac65a0.jpg" alt="La famiglia di sedute Artisan: poltrona, sgabello, divano e sedia" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button></div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.ar_1}}" aria-label="{{t.openImg}}"><img src="img/6d00e2d10b8874661da18f4381ff6a1f.jpg" alt="Divano e poltrona in un salotto" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.ar_2}}" aria-label="{{t.openImg}}"><img src="img/582cbfb4bf5c0eea95a757e1898247fb.jpg" alt="Sgabelli al bancone di un bar" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+</div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.ar_3}}" aria-label="{{t.openImg}}"><img src="img/11cca7bec8c3fb1732c784b365b9d8d2.jpg" alt="Poltrona in ambiente" style="width:100%;display:block;aspect-ratio:4/3;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.ar_4}}" aria-label="{{t.openImg}}"><img src="img/cecd44206a70246c7f6b1ddc8dd746ee.jpg" alt="La sedia in quattro rivestimenti" style="width:100%;display:block;aspect-ratio:4/3;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.ar_5}}" aria-label="{{t.openImg}}"><img src="img/2976c2c89ae339fe9bd73b7fea11b65f.jpg" alt="Lo sgabello in quattro versioni" style="width:100%;display:block;aspect-ratio:4/3;object-fit:cover"></button>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.ar_6}}" aria-label="{{t.openImg}}"><img src="img/4d4162d4dc2ead6f9e1b121c8d2ad062.jpg" alt="Sedia con tasca laterale" style="width:100%;display:block;aspect-ratio:1/1;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.ar_7}}" aria-label="{{t.openImg}}"><img src="img/8aa27d0b280f57d5d51eb7b7f6e7938b.jpg" alt="Dettaglio della tasca" style="width:100%;display:block;aspect-ratio:1/1;object-fit:cover"></button>
+</div>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:56px;padding-top:14px;border-top:1px solid #141412"><span>{{t.techLabel}}</span><span>Sedia · Poltrona · Divano · Sgabello</span></div>
+<div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.ar_8}}" aria-label="{{t.openImg}}"><img src="img/8840e46516e702496e36d1c9cbe15a3b.jpg" alt="Tavola tecnica della sedia" style="width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#fff"></button>
+<button type="button" class="im" onClick="{{o.ar_9}}" aria-label="{{t.openImg}}"><img src="img/2da7ad0d671877edd5f3bd4a81532417.jpg" alt="Tavola tecnica della poltrona" style="width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#fff"></button>
+<button type="button" class="im" onClick="{{o.ar_10}}" aria-label="{{t.openImg}}"><img src="img/4ce9a4ff071226c38893c473988bf864.jpg" alt="Tavola tecnica del divano" style="width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#fff"></button>
+<button type="button" class="im" onClick="{{o.ar_11}}" aria-label="{{t.openImg}}"><img src="img/c29434259155fc3dba1b93cffd6928cf.jpg" alt="Tavola tecnica dello sgabello" style="width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#fff"></button>
+</div>
+</div>
+
+<!-- Giovannozzi -->
+<div id="p-gio" style="padding:40px 0 100px;border-top:1px solid #141412">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end;padding-top:40px">
+<h2 class="big" style="font-size:clamp(30px,5.2vw,76px);white-space:nowrap"><button type="button" class="tl" onClick="{{go.gio}}">Giovannozzi</button></h2>
+<div>
+<p class="lbl" style="margin:0 0 16px">{{t.gioMeta}}</p>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.gioText}}</p>
+<button type="button" class="btn" onClick="{{go.gio}}" style="margin-top:24px">{{t.viewProject}}</button>
+</div>
+</div>
+<button type="button" class="im" onClick="{{o.gio_0}}" aria-label="{{t.openImg}}"><img src="img/abc5e02147801165b2f787d570010f2f.jpg" alt="Lampada in marmo tra pietre scure" style="width:100%;display:block;aspect-ratio:2000/930;object-fit:cover;margin-top:48px"></button>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.gio_1}}" aria-label="{{t.openImg}}"><img src="img/49c87c7638ab55cf582027c9d0c841b0.jpg" alt="Lampada a muro in ambiente" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gio_2}}" aria-label="{{t.openImg}}"><img src="img/c1389b052d3171f6dc0e7ea763e0e2a3.jpg" alt="Dettaglio della lampada" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gio_3}}" aria-label="{{t.openImg}}"><img src="img/4de32db68236e9e87ec1ee445fde9671.jpg" alt="Lampada tonda, vista frontale" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover"></button>
+</div>
+</div>
+
+<!-- EBITTS -->
+<div id="p-eb" style="padding:40px 0 120px;border-top:1px solid #141412">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end;padding-top:40px">
+<h2 class="big" style="font-size:clamp(34px,6.4vw,92px);white-space:nowrap"><button type="button" class="tl" onClick="{{go.eb}}">Token Wall</button></h2>
+<div>
+<p class="lbl" style="margin:0 0 16px">{{t.ebMeta}} <b style="font-weight:800">{{t.ebPartner}}</b></p>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.ebText}}</p>
+<button type="button" class="btn" onClick="{{go.eb}}" style="margin-top:24px">{{t.viewProject}}</button>
+</div>
+</div>
+<div style="margin-top:48px"><button type="button" class="im" onClick="{{o.eb_0}}" aria-label="{{t.openImg}}"><img src="img/378da6e62be8a1479d718bf0028c5be0.jpg" alt="Token Wall: griglia di tasselli cinetici su sfondo scuro" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button></div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.eb_1}}" aria-label="{{t.openImg}}"><img src="img/76bff6f2f1f95ce453ac076c61be7640.jpg" alt="Una persona alza la mano davanti alla Token Wall" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.eb_2}}" aria-label="{{t.openImg}}"><img src="img/d5176137337f67b07a5cebc7da883403.jpg" alt="Moduli della Token Wall in diverse composizioni" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.eb_3}}" aria-label="{{t.openImg}}"><img src="img/2d7e6f185d4070f66e3946bebc3dc62a.jpg" alt="Vista esplosa della Token Wall" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.eb_4}}" aria-label="{{t.openImg}}"><img src="img/96092e2bf8257696b7d7cbaeca70233b.jpg" alt="Token Wall in un salotto" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.eb_5}}" aria-label="{{t.openImg}}"><img src="img/f42703f2f61ae92c73ed274627b02f83.jpg" alt="Token Wall in un ambiente living" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.eb_6}}" aria-label="{{t.openImg}}"><img src="img/66fbc5675b3f33e4eb37b119952b5fad.jpg" alt="Sketch dei tasselli: lato specchiante e lato opaco" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+</div>
+<div style="margin-top:16px"><button type="button" class="im" onClick="{{o.eb_7}}" aria-label="{{t.openImg}}"><img src="img/e6ccccfa950c40d0f023bc68b9be4c42.jpg" alt="Token Wall: un sistema infinito di combinazioni" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button></div>
+</div>
+
+<!-- I Viticoltori -->
+<div id="p-vit" style="padding:40px 0 120px;border-top:1px solid #141412">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end;padding-top:40px">
+<h2 class="big" style="font-size:clamp(34px,6.4vw,92px)"><button type="button" class="tl" onClick="{{go.vit}}">I Viticoltori</button></h2>
+<div>
+<p class="lbl" style="margin:0 0 16px">{{t.vitMeta}}</p>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.vitText}}</p>
+<button type="button" class="btn" onClick="{{go.vit}}" style="margin-top:24px">{{t.viewProject}}</button>
+</div>
+</div>
+<div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px">
+<button type="button" class="im" onClick="{{o.vit_0}}" aria-label="{{t.openImg}}"><img src="img/84023316a83b2db0654c536c1fdf1119.jpg" alt="Gran Appasso Susumaniello, bottiglia con etichetta nera e oro" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.vit_1}}" aria-label="{{t.openImg}}"><img src="img/7a8bf718285cf2ec934ea3c11cd43097.jpg" alt="Gran Appasso Rosso, etichetta bianca" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.vit_2}}" aria-label="{{t.openImg}}"><img src="img/8150968afe61d0751e7a65d05f3907e4.jpg" alt="Gran Appasso Pinot Grigio, etichetta bianca e oro" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.vit_3}}" aria-label="{{t.openImg}}"><img src="img/6fad978ee7ef70ff9e58d931901dbb45.jpg" alt="Edizione Hostaria Vermentino" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.vit_4}}" aria-label="{{t.openImg}}"><img src="img/9120bfc9ba0c54b6441ab6ef342f9038.jpg" alt="Epicuro Vermentino Puglia IGP" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.vit_5}}" aria-label="{{t.openImg}}"><img src="img/257cc44027508f4bd5209bd9cbf46474.jpg" alt="Minto Riesling, Masca del Tacco" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.vit_6}}" aria-label="{{t.openImg}}"><img src="img/bf21a6cf445022b75111d9aa867bdf77.jpg" alt="Baglio Onuri Nerello Mascalese" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.vit_7}}" aria-label="{{t.openImg}}"><img src="img/b4757a541955e576c1d972623f85b6b8.jpg" alt="Etichetta Gran Appasso Susumaniello" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:56px;padding-top:14px;border-top:1px solid #141412"><span>{{t.vitBro}}</span><span>Poggio Le Volpi · Masca del Tacco</span></div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.vit_8}}" aria-label="{{t.openImg}}"><img src="img/24e6a88226e228d3e3927a76354817ae.jpg" alt="Brochure I Viticoltori: copertina" style="width:100%;display:block;aspect-ratio:680/510;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.vit_9}}" aria-label="{{t.openImg}}"><img src="img/2cf2c8c0740e8b6a3b5e8523b06c5dcd.jpg" alt="Brochure: mappa delle tenute" style="width:100%;display:block;aspect-ratio:680/510;object-fit:cover"></button>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.vit_10}}" aria-label="{{t.openImg}}"><img src="img/92a7848208e0611f3a90ca9492465bfa.jpg" alt="Brochure: linea Roma DOC" style="width:100%;display:block;aspect-ratio:680/510;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.vit_11}}" aria-label="{{t.openImg}}"><img src="img/97215b0705fdf7165eba1eb55b8dff0c.jpg" alt="Brochure: scheda vino People" style="width:100%;display:block;aspect-ratio:680/510;object-fit:cover"></button>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.vit_12}}" aria-label="{{t.openImg}}"><img src="img/35a5cac555252393971b6ff8a0554384.jpg" alt="Brochure: copertina Masca del Tacco" style="width:100%;display:block;aspect-ratio:680/510;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.vit_13}}" aria-label="{{t.openImg}}"><img src="img/af2cc6f93155749d03d1f4b0be9ec70e.jpg" alt="Brochure: scheda Lu Rappaio" style="width:100%;display:block;aspect-ratio:680/510;object-fit:cover"></button>
+</div>
+</div>
+
+</sc-if>
+
+<sc-if value="{{sec.ux}}" hint-placeholder-val="{{ true }}">
+<!-- UXUI -->
+<div id="ux" style="padding:0 0 24px">
+<div class="lbl" style="display:flex;justify-content:space-between;border-top:1px solid #141412;padding-top:14px"><span>02 — UX/UI · {{t.secUxSub}}</span><img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="" aria-hidden="true" style="height:22px;display:block"></div>
+</div>
+
+<!-- Token Wall App -->
+<div id="p-app" style="padding:40px 0 120px">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end">
+<h2 class="big" style="font-size:clamp(34px,6.4vw,92px)"><button type="button" class="tl" onClick="{{go.app}}">Enel X<br>Conio App</button></h2>
+<div>
+<p class="lbl" style="margin:0 0 16px">{{t.appMeta}} <b style="font-weight:800">{{t.ebPartner}}</b></p>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.appText}}</p>
+<button type="button" class="btn" onClick="{{go.app}}" style="margin-top:24px">{{t.viewProject}}</button>
+</div>
+</div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px">
+<button type="button" class="im" onClick="{{o.app_0}}" aria-label="{{t.openImg}}"><img src="img/d09bdc11c171d17b5084deb20b3925ad.jpg" alt="App EBITTS: la mia centrale" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.app_1}}" aria-label="{{t.openImg}}"><img src="img/1755ab81a25e5f7173b5409ab316af79.jpg" alt="App EBITTS: community" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.app_2}}" aria-label="{{t.openImg}}"><img src="img/75c7cf92c0745476f2630d645fb3fee2.jpg" alt="Widget EBITTS" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></button>
+</div>
+</div>
+
+<!-- Gezin sito -->
+<div id="p-gzsite" style="padding:40px 0 120px;border-top:1px solid #141412">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end;padding-top:40px">
+<h2 class="big" style="font-size:clamp(34px,6.4vw,92px)"><button type="button" class="tl" onClick="{{go.gzsite}}">Gezin<br>Sito web</button></h2>
+<div>
+<p class="lbl" style="margin:0 0 16px">{{t.gzsMeta}}</p>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.gzsText}}</p>
+<button type="button" class="btn" onClick="{{go.gzsite}}" style="margin-top:24px">{{t.viewProject}}</button>
+</div>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px">
+<button type="button" class="im" onClick="{{o.gzsite_0}}" aria-label="{{t.openImg}}"><img src="img/80392d49de1134340dbfaab7f273292b.jpg" alt="Sito Gezin Pub: home con il bancone del locale" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid #CFCBC0"></button>
+<button type="button" class="im" onClick="{{o.gzsite_1}}" aria-label="{{t.openImg}}"><img src="img/80120d802778b852cd6dc108f4e9dffe.jpg" alt="Sito Gezin Pub: pagina Fidelity" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid #CFCBC0"></button>
+</div>
+</div>
+
+<!-- ELP Studio -->
+<div id="p-elp" style="padding:40px 0 120px;border-top:1px solid #141412">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end;padding-top:40px">
+<h2 class="big" style="font-size:clamp(34px,6.4vw,92px)"><button type="button" class="tl" onClick="{{go.elp}}">ELP Studio</button></h2>
+<div>
+<p class="lbl" style="margin:0 0 16px">{{t.elpMeta}}</p>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.elpText}}</p>
+<button type="button" class="btn" onClick="{{go.elp}}" style="margin-top:24px">{{t.viewProject}}</button>
+</div>
+</div>
+<div style="margin-top:48px"><button type="button" class="im" onClick="{{o.elp_0}}" aria-label="{{t.openImg}}"><img src="img/46bcaea84b11bfe1c79eb1e708daba30.jpg" alt="Sito ELP Studio: home" style="width:100%;display:block;aspect-ratio:1440/1300;object-fit:cover;border:1px solid #CFCBC0"></button></div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.elp_1}}" aria-label="{{t.openImg}}"><img src="img/11b8b2a7c9c7a0efa20d7f2c87791a63.jpg" alt="Sito ELP Studio: mappa del corpo interattiva" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid #CFCBC0"></button>
+<button type="button" class="im" onClick="{{o.elp_2}}" aria-label="{{t.openImg}}"><img src="img/b2486881f3f5fcd7204e0ac04cbb062a.jpg" alt="Sito ELP Studio: pagina trattamenti" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid #CFCBC0"></button>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.elp_3}}" aria-label="{{t.openImg}}"><img src="img/4e3441f31b1e3344c46120546acf8759.jpg" alt="Sito ELP Studio: ambiti di intervento" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid #CFCBC0"></button>
+<button type="button" class="im" onClick="{{o.elp_4}}" aria-label="{{t.openImg}}"><img src="img/a235366b1750f07c86a82ae5d60a6dd6.jpg" alt="Sito ELP Studio: i due osteopati" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid #CFCBC0"></button>
+</div>
+</div>
+
+</sc-if>
+
+<sc-if value="{{sec.social}}" hint-placeholder-val="{{ true }}">
+<!-- SOCIAL -->
+<div id="social" style="padding:0 0 24px">
+<div class="lbl" style="display:flex;justify-content:space-between;border-top:1px solid #141412;padding-top:14px"><span>03 — SOCIAL · {{t.secDigitalSub}}</span><img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="" aria-hidden="true" style="height:22px;display:block"></div>
+</div>
+
+<!-- Gezin -->
+<div id="p-gz" style="padding:40px 0 100px">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end">
+<h2 class="big" style="font-size:clamp(64px,11vw,160px)"><button type="button" class="tl" onClick="{{go.gz}}">Gezin</button></h2>
+<div>
+<p class="lbl" style="margin:0 0 16px">{{t.gzMeta}}</p>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.gzText}}</p>
+<button type="button" class="btn" onClick="{{go.gz}}" style="margin-top:24px">{{t.viewProject}}</button>
+</div>
+</div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px">
+<button type="button" class="im" onClick="{{o.gz_0}}" aria-label="{{t.openImg}}"><img src="img/7d96746f50b3e7db54f69b1c33fd80c9.jpg" alt="Grafica di riapertura Gezin" style="width:100%;display:block;aspect-ratio:9/16;object-fit:cover"></button>
+<div style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.gz_1}}" aria-label="{{t.openImg}}"><img src="img/163cf06bc1dc44605f703ef174e6d8dd.jpg" alt="Gezin: Spritz a 3 euro" style="display:block;aspect-ratio:9/16;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_2}}" aria-label="{{t.openImg}}"><img src="img/acb4f9d1d34e5623e938585079d1b34d.jpg" alt="Gezin: pinse e focacce" style="display:block;aspect-ratio:9/16;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_3}}" aria-label="{{t.openImg}}"><img src="img/ae8256124d6ac1f69bd59269ac9c765f.jpg" alt="Gezin: birre alla spina" style="display:block;aspect-ratio:9/16;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_4}}" aria-label="{{t.openImg}}"><img src="img/820ac8a081bb107a9d84f9d1445e6d25.jpg" alt="Gezin: orari" style="display:block;aspect-ratio:9/16;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>4</span></p>
+</div>
+<button type="button" class="im" onClick="{{o.gz_5}}" aria-label="{{t.openImg}}"><img src="img/7f33b0fd53cf41b361c28e763ad287e6.jpg" alt="Gezin: beerpong" style="width:100%;display:block;aspect-ratio:9/16;object-fit:cover"></button>
+</div>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:56px;padding-top:14px;border-top:1px solid #141412"><span>Merchandising</span><span>10 anni</span></div>
+<div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px">
+<button type="button" class="im" onClick="{{o.gz_6}}" aria-label="{{t.openImg}}"><img src="img/dc9046e0f74965eb03c06081022fa91b.jpg" alt="Felpa nera Gezin, stampa sul retro" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_7}}" aria-label="{{t.openImg}}"><img src="img/cf4b1e37459754b7092521601b9a17f8.jpg" alt="Maglia nera Gezin" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_8}}" aria-label="{{t.openImg}}"><img src="img/f45d04936a39295062a4b7352560d750.jpg" alt="Dettaglio della maglia bianca" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_9}}" aria-label="{{t.openImg}}"><img src="img/6541a7dabc5a55a8f0fd0f9f6d7e4966.jpg" alt="Felpa verde Gezin" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_10}}" aria-label="{{t.openImg}}"><img src="img/e1c35329507472b749cffb6e356b17aa.jpg" alt="Zaino e maglia bianca" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_11}}" aria-label="{{t.openImg}}"><img src="img/ad01f380607c93316c22599a2e91620a.jpg" alt="Felpa verde contro una saracinesca" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_12}}" aria-label="{{t.openImg}}"><img src="img/b7788bd592acb882bfc9a423fcae0086.jpg" alt="Gruppo con il merch Gezin" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.gz_13}}" aria-label="{{t.openImg}}"><img src="img/82b3675c8e4ed5429520330149a4b6a4.jpg" alt="Ritratto di gruppo con il merch Gezin" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+</div>
+
+<!-- Clienti -->
+<div style="padding:40px 0 120px;border-top:1px solid #141412">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end;padding-top:40px">
+<h2 class="big" style="font-size:clamp(48px,7vw,100px)">Social &amp;<br>Brand<br>Design</h2>
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{t.clText}}</p>
+</div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px">
+<div id="p-iter" style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.iter_0}}" aria-label="{{t.openImg}}"><img src="img/006220f1e6a3c7ce36d2cd9545fcf525.jpg" alt="Iter Visio, 1" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.iter_1}}" aria-label="{{t.openImg}}"><img src="img/1feec7d2700a1616cf31bc219d7e86ee.jpg" alt="Iter Visio, 2" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.iter_2}}" aria-label="{{t.openImg}}"><img src="img/32b76d89eeddd2685388db7401e67e4c.jpg" alt="Iter Visio, 3" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.iter_3}}" aria-label="{{t.openImg}}"><img src="img/ef3c9dfa9f31a35114a297b4079a0e90.jpg" alt="Iter Visio, 4" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.iter_4}}" aria-label="{{t.openImg}}"><img src="img/4405f4db4ccf99ffa13c055a72f9dbe0.jpg" alt="Iter Visio, 5" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.iter_5}}" aria-label="{{t.openImg}}"><img src="img/43a1510cc2f68c6b1ac4132120b54f49.jpg" alt="Iter Visio, 6" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>6</span></p>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:12px"><span>01</span><span>Social &amp; Brand Design</span></div>
+<button type="button" class="tl" onClick="{{go.iter}}" style="font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px;text-align:left">Iter Visio <span style="color:#E5431D">↗</span></button>
+</div>
+<div id="p-cbm" style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.cbm_0}}" aria-label="{{t.openImg}}"><img src="img/3e537d324d5ceeb73f7637bdd073b558.jpg" alt="Caffè Bistrot Marconi, 1" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.cbm_1}}" aria-label="{{t.openImg}}"><img src="img/ca10c8dd4d3f6367399c89a1291231d9.jpg" alt="Caffè Bistrot Marconi, 2" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.cbm_2}}" aria-label="{{t.openImg}}"><img src="img/4d1998f76392ce7fd7aed29977136104.jpg" alt="Caffè Bistrot Marconi, 3" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>3</span></p>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:12px"><span>02</span><span>Social &amp; Brand Design</span></div>
+<button type="button" class="tl" onClick="{{go.cbm}}" style="font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px;text-align:left">Caffè Bistrot Marconi <span style="color:#E5431D">↗</span></button>
+</div>
+<div id="p-picc" style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.picc_0}}" aria-label="{{t.openImg}}"><img src="img/be5399662b70b47f04f9c06afd4e8d9d.jpg" alt="Piccadilly, 1" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.picc_1}}" aria-label="{{t.openImg}}"><img src="img/3004338294a476917127104b42954421.jpg" alt="Piccadilly, 2" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.picc_2}}" aria-label="{{t.openImg}}"><img src="img/91bac93406f915fb6ed7b4030b3ff073.jpg" alt="Piccadilly, 3" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.picc_3}}" aria-label="{{t.openImg}}"><img src="img/98f492b60000bf4e3a435318ae57997c.jpg" alt="Piccadilly, 4" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.picc_4}}" aria-label="{{t.openImg}}"><img src="img/ab9329521337f84ebcf0beccdeec71d1.jpg" alt="Piccadilly, 5" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.picc_5}}" aria-label="{{t.openImg}}"><img src="img/ea46e66bf701affe5788a745abd679fb.jpg" alt="Piccadilly, 6" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.picc_6}}" aria-label="{{t.openImg}}"><img src="img/4d327c381bf3c374679ecf69725a0861.jpg" alt="Piccadilly, 7" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>7</span></p>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:12px"><span>03</span><span>Social &amp; Brand Design</span></div>
+<button type="button" class="tl" onClick="{{go.picc}}" style="font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px;text-align:left">Piccadilly <span style="color:#E5431D">↗</span></button>
+</div>
+<div id="p-boutique" style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.boutique_0}}" aria-label="{{t.openImg}}"><img src="img/42b636113ce42a6b6c23d56b72e1c642.jpg" alt="2910 Boutique, 1" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.boutique_1}}" aria-label="{{t.openImg}}"><img src="img/a4bb420ca5fe3fb01e73013c3c321c73.jpg" alt="2910 Boutique, 3" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.boutique_2}}" aria-label="{{t.openImg}}"><img src="img/4d71d519a874a3b0bfff5caae4dcc705.jpg" alt="2910 Boutique, 4" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.boutique_3}}" aria-label="{{t.openImg}}"><img src="img/834eaf0423908970af25d407317b65e5.jpg" alt="2910 Boutique, 5" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>4</span></p>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:12px"><span>04</span><span>Social &amp; Brand Design</span></div>
+<button type="button" class="tl" onClick="{{go.boutique}}" style="font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px;text-align:left">2910 Boutique <span style="color:#E5431D">↗</span></button>
+</div>
+<div id="p-auto" style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.auto_0}}" aria-label="{{t.openImg}}"><img src="img/28fe9abf413e35f32a5306e0e17e89ea.jpg" alt="Autosport, 1" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.auto_1}}" aria-label="{{t.openImg}}"><img src="img/01f9530ea4f83efd57003a81ef9619f9.jpg" alt="Autosport, 2" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.auto_2}}" aria-label="{{t.openImg}}"><img src="img/0dd3d4169e407d9ef0401a30f9d6567f.jpg" alt="Autosport, 3" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.auto_3}}" aria-label="{{t.openImg}}"><img src="img/78058132f69b05c9a7316bdf8530f152.jpg" alt="Autosport, 4" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>4</span></p>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:12px"><span>05</span><span>Social &amp; Brand Design</span></div>
+<button type="button" class="tl" onClick="{{go.auto}}" style="font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px;text-align:left">Autosport <span style="color:#E5431D">↗</span></button>
+</div>
+<div id="p-bounce" style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.bounce_0}}" aria-label="{{t.openImg}}"><img src="img/2435ee5ec450f9867353e653b23ac347.jpg" alt="The Bounce, 1" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.bounce_1}}" aria-label="{{t.openImg}}"><img src="img/e6ae45b6ef2b7a9dfd7cad5ddae25da0.jpg" alt="The Bounce, 2" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.bounce_2}}" aria-label="{{t.openImg}}"><img src="img/5a3637f606ad0eb62b0d3eaf878ced6d.jpg" alt="The Bounce, 3" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>3</span></p>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:12px"><span>06</span><span>Social &amp; Brand Design</span></div>
+<button type="button" class="tl" onClick="{{go.bounce}}" style="font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px;text-align:left">The Bounce <span style="color:#E5431D">↗</span></button>
+</div>
+<div id="p-impero" style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.impero_0}}" aria-label="{{t.openImg}}"><img src="img/69526a5a5b5e7d2e14a0c0731d688562.jpg" alt="Ultimo Impero, 1" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.impero_1}}" aria-label="{{t.openImg}}"><img src="img/edf17a498f7d6a5fda904caa072e4f1f.jpg" alt="Ultimo Impero, 2" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.impero_2}}" aria-label="{{t.openImg}}"><img src="img/5079d987013a0979041864bb7ef6da90.jpg" alt="Ultimo Impero, 3" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.impero_3}}" aria-label="{{t.openImg}}"><img src="img/c2f6ed644051edcfec403c93dc48999e.jpg" alt="Ultimo Impero, 4" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.impero_4}}" aria-label="{{t.openImg}}"><img src="img/3f98cb3307f85f000b3238acb037178c.jpg" alt="Ultimo Impero, 5" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.impero_5}}" aria-label="{{t.openImg}}"><img src="img/7e6613963c7ac3db6aef4303752db777.jpg" alt="Ultimo Impero, 6" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>6</span></p>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:12px"><span>07</span><span>Social &amp; Brand Design</span></div>
+<button type="button" class="tl" onClick="{{go.impero}}" style="font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px;text-align:left">Ultimo Impero <span style="color:#E5431D">↗</span></button>
+</div>
+<div id="p-medison" style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.medison_0}}" aria-label="{{t.openImg}}"><img src="img/0c28a62274595fdcfabf3966d3eef50d.jpg" alt="Medison, 1" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.medison_1}}" aria-label="{{t.openImg}}"><img src="img/27a4230f9337ac0b1da1d7fbc058425c.jpg" alt="Medison, 2" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.medison_2}}" aria-label="{{t.openImg}}"><img src="img/c0323c97748b41cf2dafc006647bf279.jpg" alt="Medison, 3" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.medison_3}}" aria-label="{{t.openImg}}"><img src="img/93b1aa0f7dc04ddb80db3693eb0bcfba.jpg" alt="Medison, 4" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.medison_4}}" aria-label="{{t.openImg}}"><img src="img/f5b6e04dacbf77fb054a063462475e0a.jpg" alt="Medison, 5" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>5</span></p>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:12px"><span>08</span><span>Social &amp; Brand Design</span></div>
+<button type="button" class="tl" onClick="{{go.medison}}" style="font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px;text-align:left">Medison <span style="color:#E5431D">↗</span></button>
+</div>
+<div id="p-padella" style="min-width:0">
+<div class="snap">
+<button type="button" class="im" onClick="{{o.padella_0}}" aria-label="{{t.openImg}}"><img src="img/bf2003a8fcdf9f0dbb7cfb1d6a9db3ac.jpg" alt="La Padella di Pierino, 1" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.padella_1}}" aria-label="{{t.openImg}}"><img src="img/37006a5439efb8ab7c18d4cccf298066.jpg" alt="La Padella di Pierino, 3" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.padella_2}}" aria-label="{{t.openImg}}"><img src="img/8ae54c949ef02635199ba63aeaccf3ee.jpg" alt="La Padella di Pierino, 4" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+<button type="button" class="im" onClick="{{o.padella_3}}" aria-label="{{t.openImg}}"><img src="img/1df18674a47e0f6e5c7d97c19c345518.jpg" alt="La Padella di Pierino, 5" style="display:block;aspect-ratio:4/5;object-fit:cover"></button>
+</div>
+<p class="lbl" style="margin:10px 0 0;display:flex;justify-content:space-between"><span>{{t.gzScroll}}</span><span>4</span></p>
+<div class="lbl" style="display:flex;justify-content:space-between;margin-top:12px"><span>09</span><span>Social &amp; Brand Design</span></div>
+<button type="button" class="tl" onClick="{{go.padella}}" style="font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px;text-align:left">La Padella di Pierino <span style="color:#E5431D">↗</span></button>
+</div>
+</div>
+</div>
+
+</sc-if>
+
+<sc-if value="{{sec.about}}" hint-placeholder-val="{{ true }}">
+<!-- ABOUT -->
+<div id="about" style="padding:0 0 120px">
+<div class="lbl" style="display:flex;justify-content:space-between;border-top:1px solid #141412;padding-top:14px"><span>04 — {{t.navAbout}}</span><img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="" aria-hidden="true" style="height:22px;display:block"></div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:40px">
+<div><img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="Logo PZ D" style="height:120px;display:block;margin-bottom:28px"><h2 style="font-weight:800;font-size:clamp(32px,4.6vw,64px);letter-spacing:-.03em;line-height:1.02;margin:0;text-transform:uppercase">{{t.aboutHead}}</h2></div>
+<div>
+<p style="font-size:19px;line-height:1.5;margin:0 0 20px">{{t.aboutText}}</p>
+<p class="lbl" style="margin:0">{{t.aboutTools}}</p>
+</div>
+</div>
+</div>
+
+</sc-if>
+
+<sc-if value="{{sec.contatti}}" hint-placeholder-val="{{ true }}">
+<!-- CONTATTI -->
+<div id="contatti" style="padding:0 0 40px">
+<div class="lbl" style="border-top:1px solid #141412;padding-top:14px">05 — {{t.navContact}}</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap">
+<a href="mailto:ptrdrz.design@gmail.com" class="big" style="display:block;font-size:clamp(36px,7.4vw,108px);margin-top:32px;text-transform:none;letter-spacing:-.045em">ptrdrz.design<br>@gmail.com</a>
+<img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="Logo PZ D" style="height:clamp(120px,16vw,240px);display:block">
+</div>
+<div class="lbl" style="display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;justify-content:space-between">
+<a href="https://www.instagram.com/ptr.drz.design/" target="_blank" rel="noopener noreferrer">Instagram @ptr.drz.design</a>
+<a href="tel:+393923467341">+39 392 346 7341</a>
+<a href="https://linkedin.com/in/pietro-d-orazi-503476353" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<span>{{t.heroCity}} — {{t.heroAvail}}</span>
+</div>
+</div>
+</sc-if>
+
+<div style="padding-top:8px">
+<div class="lbl" style="display:flex;justify-content:space-between;margin:64px 0 0;padding:20px 0 32px;border-top:1px solid #141412"><span style="display:flex;align-items:center;gap:12px"><img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="" aria-hidden="true" style="height:28px;display:block">© 2026 Pietro D'Orazi</span><a href="#top">↑ {{t.toTop}}</a></div>
+</div>
+</sc-if>
+
+<!-- PROJECT PAGE -->
+<sc-if value="{{isProject}}" hint-placeholder-val="{{ false }}">
+<div style="padding:0">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end;padding:32px 0 56px">
+<div style="min-width:0">
+<div class="lbl" style="margin-bottom:20px"><span style="color:#E5431D">●</span> {{p.num}} / {{p.total}} — {{p.group}}</div>
+<h1 class="big" style="font-size:clamp(44px,7.6vw,112px);overflow-wrap:anywhere">{{p.name}}</h1>
+</div>
+<div style="min-width:0">
+<p class="lbl" style="margin:0 0 16px">{{p.metaA}} <b style="font-weight:800">{{p.metaB}}</b></p>
+<sc-if value="{{p.hasText}}" hint-placeholder-val="{{ true }}">
+<p style="font-size:19px;line-height:1.45;margin:0;max-width:520px">{{p.text}}</p>
+</sc-if>
+</div>
+</div>
+<div class="mas">
+<sc-for list="{{p.gallery}}" as="g" hint-placeholder-count="6">
+<button type="button" class="im" onClick="{{g.open}}" aria-label="{{t.openImg}}"><img src="{{g.src}}" alt="{{g.alt}}"></button>
+</sc-for>
+</div>
+<div style="margin-top:80px;padding-top:20px;border-top:1px solid #141412;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<div style="min-width:0">
+<div class="lbl" style="margin-bottom:12px">{{t.nextProject}}</div>
+<button type="button" class="tl big" onClick="{{p.goNext}}" style="font-size:clamp(32px,5.4vw,80px)">{{p.nextName}} →</button>
+</div>
+<button type="button" class="btn" onClick="{{p.back}}">{{t.back}}</button>
+</div>
+<div class="lbl" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:64px 0 0;padding:20px 0 32px;border-top:1px solid #141412"><span style="display:flex;align-items:center;gap:12px"><img src="img/dffcab5f9b0f23566a27fc0a8cbd8bc3.png" alt="" aria-hidden="true" style="height:28px;display:block">© 2026 Pietro D'Orazi</span><a href="mailto:ptrdrz.design@gmail.com">ptrdrz.design@gmail.com</a><button type="button" class="btn" onClick="{{goHome}}">↑ {{t.toTop}}</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+<!-- LIGHTBOX -->
+<sc-if value="{{lb.open}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{lb.alt}}" style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:1000;background:rgba(20,20,18,.95);display:flex;align-items:center;justify-content:center">
+<button type="button" onClick="{{lb.close}}" aria-label="{{t.lbClose}}" style="position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:transparent;cursor:zoom-out"></button>
+<img src="{{lb.src}}" alt="{{lb.alt}}" style="position:relative;max-width:min(92vw,1500px);max-height:82vh;object-fit:contain;display:block;pointer-events:none">
+<div class="lbl" style="position:absolute;left:24px;top:22px;color:#F1EEE7;pointer-events:none">{{lb.counter}}</div>
+<button type="button" class="lbtn" onClick="{{lb.close}}" aria-label="{{t.lbClose}}" style="position:absolute;right:20px;top:16px">✕</button>
+<sc-if value="{{lb.multi}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="lbtn" onClick="{{lb.prev}}" aria-label="{{t.lbPrev}}" style="position:absolute;left:20px;top:50%;margin-top:-24px">←</button>
+<button type="button" class="lbtn" onClick="{{lb.next}}" aria-label="{{t.lbNext}}" style="position:absolute;right:20px;top:50%;margin-top:-24px">→</button>
+</sc-if>
+</div>
+</sc-if>
+</template>
+<script src="app.js"></script>
+</body>
+</html>
